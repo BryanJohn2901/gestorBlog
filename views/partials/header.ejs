@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<% if (locals.seo) { %>
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <meta name="robots" content="<%= seo.robots %>">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="GuiaPress">
+    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>">
+    <% if (seo.image) { %>
+        <meta property="og:image" content="<%= seo.image %>">
+        <meta name="twitter:card" content="summary_large_image">
+    <% } else { %>
+        <meta name="twitter:card" content="summary">
+    <% } %>
+    <script type="application/ld+json"><%- seo.jsonLd %></script>
+<% } else { %>
+    <title><%= locals.heading ? `${heading} ‹ GuiaPress` : "GuiaPress" %></title>
+<% } %>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header class="site-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-start py-4">
+                <div>
+                    <a class="site-title" href="/">GuiaPress</a>
+                    <p class="site-description">Mais um blog feito com Node.js</p>
+                </div>
+                <a class="small" href="<%= user ? "/admin" : "/login" %>"><%= user ? "Painel" : "Entrar" %></a>
+            </div>
+            <nav class="site-nav" aria-label="Menu principal">
+                <a href="/">Início</a>
+                <a href="/categories">Categorias</a>
+                <% menuCategories.forEach((item) => { %>
+                    <a href="/category/<%= item.slug %>"><%= item.title %></a>
+                <% }) %>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container flex-grow-1">
+        <div class="row g-5 py-4">
+            <main class="col-lg-8">

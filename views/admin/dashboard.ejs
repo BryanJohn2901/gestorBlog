@@ -1,0 +1,33 @@
+<%- include("../partials/admin-header", { pageTitle: "Painel", active: "dashboard" }) %>
+
+<h1>Painel</h1>
+
+<div class="row">
+    <div class="col-lg-6">
+        <section class="wp-box">
+            <h2 class="wp-box-header">Agora</h2>
+            <div class="wp-box-body d-flex gap-4">
+                <a class="wp-link" href="/admin/articles"><i class="bi bi-pin-angle-fill"></i> <%= articleCount %> artigo(s)</a>
+                <% if (user.role === "admin") { %>
+                    <a class="wp-link" href="/admin/categories"><i class="bi bi-folder-fill"></i> <%= categoryCount %> categoria(s)</a>
+                <% } %>
+            </div>
+        </section>
+    </div>
+    <div class="col-lg-6">
+        <section class="wp-box">
+            <h2 class="wp-box-header">Artigos recentes</h2>
+            <div class="wp-box-body">
+                <% if (!recent.length) { %>Nenhum artigo ainda.<% } %>
+                <% recent.forEach((article) => { %>
+                    <div class="mb-1">
+                        <span class="text-muted me-2"><%= article.createdAt.toLocaleDateString("pt-BR") %></span>
+                        <a class="wp-link" href="/admin/articles/edit/<%= article.id %>"><%= article.title %></a>
+                    </div>
+                <% }) %>
+            </div>
+        </section>
+    </div>
+</div>
+
+<%- include("../partials/admin-footer") %>

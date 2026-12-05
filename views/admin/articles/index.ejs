@@ -1,0 +1,74 @@
+<%- include("../../partials/admin-header", { pageTitle: "Artigos", active: "articles" }) %>
+
+<h1>Artigos</h1>
+<a class="btn-wp-outline" href="/admin/articles/new">Adicionar novo</a>
+
+<form class="wp-filters" method="GET" action="/admin/articles" role="search">
+    <input class="form-control" type="search" name="q" value="<%= filters.q %>" maxlength="200" placeholder="Buscar pelo título" aria-label="Buscar pelo título">
+    <select class="form-select" name="category" aria-label="Categoria">
+        <option value="">Todas as categorias</option>
+        <% categories.forEach((category) => { %>
+            <option value="<%= category.id %>" <%= filters.category === category.id ? "selected" : "" %>><%= category.title %></option>
+        <% }) %>
+    </select>
+    <select class="form-select" name="status" aria-label="Visibilidade">
+        <option value="">Toda visibilidade</option>
+        <option value="public" <%= filters.status === "public" ? "selected" : "" %>>Publicado</option>
+        <option value="draft" <%= filters.status === "draft" ? "selected" : "" %>>Rascunho</option>
+        <option value="private" <%= filters.status === "private" ? "selected" : "" %>>Privado</option>
+    </select>
+    <% if (authors.length) { %>
+        <select class="form-select" name="author" aria-label="Autor">
+            <option value="">Todos os autores</option>
+            <% authors.forEach((author) => { %>
+                <option value="<%= author.id %>" <%= filters.author === author.id ? "selected" : "" %>><%= author.name || author.email %></option>
+            <% }) %>
+        </select>
+    <% } %>
+    <button class="btn-wp">Filtrar</button>
+    <% if (filters.q || filters.category || filters.status || filters.author) { %>
+        <a class="wp-link" href="/admin/articles">Limpar filtros</a>
+    <% } %>
+    <span class="ms-auto"><%= count %> de <%= total %> artigo(s)</span>
+</form>
+
+<div class="table-responsive">
+    <table class="wp-table">
+        <thead>
+            <tr><th>Título</th><th>Autor</th><th>Categoria</th><th>Data</th></tr>
+        </thead>
+        <tbody>
+            <% if (!articles.length) { %>
+                <tr><td colspan="4">Nenhum artigo encontrado.</td></tr>
+            <% } %>
+            <% articles.forEach((article) => { %>
+                <tr>
+                    <td>
+                        <a class="row-title" href="/admin/articles/edit/<%= article.id %>"><%= article.title %></a>
+                        <% if (article.status !== "public") { %>
+                            <strong>— <%= article.status === "draft" ? "Rascunho" : "Privado" %></strong>
+                        <% } %>
+                        <div class="row-actions">
+                            <a href="/admin/articles/edit/<%= article.id %>">Editar</a>
+                            <form method="POST" action="/admin/articles/delete/<%= article.id %>" data-confirm="Excluir este artigo?">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <button>Excluir</button>
+                            </form>
+                            <a href="/articles/<%= article.slug %>">Ver</a>
+                        </div>
+                    </td>
+                    <td><%= article.user ? article.user.name || article.user.email : "—" %></td>
+                    <td><a href="/category/<%= article.category.slug %>"><%= article.category.title %></a></td>
+                    <td>
+                        <%= { public: "Publicado", draft: "Rascunho", private: "Privado" }[article.status] %><br>
+                        <%= (article.publishedAt || article.updatedAt).toLocaleDateString("pt-BR") %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include("../../partials/pagination", { params: filters }) %>
+
+<%- include("../../partials/admin-footer") %>

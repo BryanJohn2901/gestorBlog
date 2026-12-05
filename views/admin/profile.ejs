@@ -1,0 +1,23 @@
+<%- include("../partials/admin-header", { pageTitle: "Meu perfil", active: "profile" }) %>
+
+<h1>Meu perfil</h1>
+
+<% if (error) { %><div class="wp-notice error"><%= error %></div><% } %>
+<% if (success) { %><div class="wp-notice"><%= success %></div><% } %>
+
+<form class="col-lg-6" method="POST" action="/admin/profile">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label class="form-label" for="name">Nome exibido nos artigos</label>
+    <input class="form-control mb-3" type="text" id="name" name="name" maxlength="100" value="<%= name %>" required>
+
+    <label class="form-label" for="currentPassword">Senha atual (só para trocar a senha)</label>
+    <input class="form-control mb-3" type="password" id="currentPassword" name="currentPassword" autocomplete="current-password">
+
+    <label class="form-label" for="password">Nova senha</label>
+    <input class="form-control mb-3" type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password">
+
+    <button class="btn-wp">Atualizar perfil</button>
+</form>
+
+<%- include("../partials/admin-footer") %>

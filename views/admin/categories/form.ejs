@@ -1,0 +1,17 @@
+<%- include("../../partials/admin-header", { pageTitle: category.id ? "Editar categoria" : "Nova categoria", active: "categories" }) %>
+
+<h1><%= category.id ? "Editar categoria" : "Adicionar nova categoria" %></h1>
+
+<% if (error) { %><div class="wp-notice error"><%= error %></div><% } %>
+
+<form class="col-lg-6" method="POST" action="<%= category.id ? `/admin/categories/update/${category.id}` : "/admin/categories/save" %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="form-label" for="title">Nome</label>
+    <input class="form-control mb-3" type="text" id="title" name="title" maxlength="200" value="<%= category.title %>" required>
+    <label class="form-label" for="description">Descrição (opcional)</label>
+    <textarea class="form-control mb-3" id="description" name="description" rows="4" maxlength="1000"><%= category.description %></textarea>
+    <button class="btn-wp"><%= category.id ? "Atualizar" : "Adicionar" %></button>
+    <a class="wp-link ms-3" href="/admin/categories">Cancelar</a>
+</form>
+
+<%- include("../../partials/admin-footer") %>

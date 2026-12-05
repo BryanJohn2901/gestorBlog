@@ -1,0 +1,29 @@
+            </main>
+
+            <aside class="col-lg-4 site-sidebar">
+                <section>
+                    <h2>Categorias</h2>
+                    <% if (!menuCategories.length) { %><p>Nenhuma categoria.</p><% } %>
+                    <ul>
+                        <% menuCategories.forEach((item) => { %>
+                            <li><a href="/category/<%= item.slug %>"><%= item.title %></a></li>
+                        <% }) %>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Meta</h2>
+                    <ul>
+                        <li><a href="<%= user ? "/admin" : "/login" %>"><%= user ? "Painel" : "Acessar" %></a></li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">&copy; <%= new Date().getFullYear() %> GuiaPress</div>
+    </footer>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

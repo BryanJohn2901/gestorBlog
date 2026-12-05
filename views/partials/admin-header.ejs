@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> ‹ GuiaPress</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="wp-admin">
+    <header class="wp-topbar">
+        <a href="/"><i class="bi bi-house-door-fill"></i> GuiaPress</a>
+        <a href="/admin/articles/new"><i class="bi bi-plus-lg"></i> Novo</a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="d-none d-sm-inline" href="/admin/profile">Olá, <%= user.name || user.email %></a>
+            <form method="POST" action="/logout">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button><i class="bi bi-box-arrow-right"></i> Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="wp-shell">
+        <nav class="wp-sidebar" aria-label="Menu administrativo">
+            <% [
+                { key: "dashboard", href: "/admin", icon: "bi-speedometer2", label: "Painel" },
+                { key: "articles", href: "/admin/articles", icon: "bi-pin-angle-fill", label: "Artigos" },
+                { key: "categories", href: "/admin/categories", icon: "bi-folder-fill", label: "Categorias", adminOnly: true },
+                { key: "users", href: "/admin/users", icon: "bi-people-fill", label: "Usuários", adminOnly: true },
+                { key: "profile", href: "/admin/profile", icon: "bi-person-fill", label: "Meu perfil" }
+            ].filter((item) => !item.adminOnly || user.role === "admin").forEach((item) => { %>
+                <a class="<%= active === item.key ? "current" : "" %>" href="<%= item.href %>">
+                    <i class="bi <%= item.icon %>"></i> <span><%= item.label %></span>
+                </a>
+            <% }) %>
+        </nav>
+
+        <main class="wp-content">

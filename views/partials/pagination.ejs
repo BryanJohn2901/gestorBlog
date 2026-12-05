@@ -1,0 +1,20 @@
+<%
+    // Mantém os filtros da URL ao trocar de página
+    const pageLink = (number) => {
+        const params = new URLSearchParams();
+        Object.entries(locals.params || {}).forEach(([key, value]) => { if (value) params.set(key, value); });
+        params.set("page", number);
+        return `?${params}`;
+    };
+%>
+<% if (totalPages > 1) { %>
+    <nav class="d-flex justify-content-between align-items-center my-3" aria-label="Paginação">
+        <% if (page > 1) { %>
+            <a class="btn btn-sm btn-outline-secondary" href="<%= pageLink(page - 1) %>">Anterior</a>
+        <% } else { %><span></span><% } %>
+        <span>Página <%= page %> de <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+            <a class="btn btn-sm btn-outline-secondary" href="<%= pageLink(page + 1) %>">Próxima</a>
+        <% } else { %><span></span><% } %>
+    </nav>
+<% } %>

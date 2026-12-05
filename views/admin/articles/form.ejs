@@ -1,0 +1,77 @@
+<%- include("../../partials/admin-header", { pageTitle: article.id ? "Editar artigo" : "Adicionar novo artigo", active: "articles" }) %>
+
+<h1><%= article.id ? "Editar artigo" : "Adicionar novo artigo" %></h1>
+
+<% if (error) { %><div class="wp-notice error"><%= error %></div><% } %>
+
+<% if (!categories.length) { %>
+    <div class="wp-notice">
+        <% if (user.role === "admin") { %>
+            <a class="wp-link" href="/admin/categories">Cadastre uma categoria</a> antes de criar artigos.
+        <% } else { %>
+            Peça ao administrador para cadastrar uma categoria antes de criar artigos.
+        <% } %>
+    </div>
+<% } %>
+
+<form id="article-form" method="POST" enctype="multipart/form-data" action="<%= article.id ? `/admin/articles/update/${article.id}` : "/admin/articles/save" %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="row g-3">
+        <div class="col-xl-9 col-lg-8">
+            <input class="form-control wp-title-input" type="text" name="title" maxlength="200" value="<%= article.title %>" placeholder="Adicionar título" aria-label="Título" required>
+            <textarea class="form-control" id="body" name="body" rows="18" aria-label="Conteúdo"><%= article.body %></textarea>
+            <%- include("seo-box") %>
+        </div>
+        <div class="col-xl-3 col-lg-4">
+            <section class="wp-box">
+                <h2 class="wp-box-header">Publicar</h2>
+                <div class="wp-box-body">
+                    <label class="form-label" for="status"><i class="bi bi-eye"></i> Visibilidade</label>
+                    <select class="form-select" id="status" name="status">
+                        <option value="draft" <%= article.status === "draft" ? "selected" : "" %>>Rascunho</option>
+                        <option value="public" <%= article.status === "public" ? "selected" : "" %>>Público</option>
+                        <option value="private" <%= article.status === "private" ? "selected" : "" %>>Privado</option>
+                    </select>
+                    <div class="form-text">Privado e rascunho só aparecem para quem está logado.</div>
+                </div>
+                <div class="wp-box-footer">
+                    <a class="wp-link" href="/admin/articles">Cancelar</a>
+                    <button class="btn-wp">Salvar</button>
+                </div>
+            </section>
+            <section class="wp-box">
+                <h2 class="wp-box-header">Categoria</h2>
+                <div class="wp-box-body">
+                    <select class="form-select" name="categoryId" aria-label="Categoria" required>
+                        <option value="">Selecione...</option>
+                        <% categories.forEach((category) => { %>
+                            <option value="<%= category.id %>" <%= category.id === article.categoryId ? "selected" : "" %>><%= category.title %></option>
+                        <% }) %>
+                    </select>
+                    <% if (user.role === "admin") { %>
+                        <a class="wp-link d-inline-block mt-2" href="/admin/categories">+ Adicionar nova categoria</a>
+                    <% } %>
+                </div>
+            </section>
+            <section class="wp-box">
+                <h2 class="wp-box-header">Imagem de destaque</h2>
+                <div class="wp-box-body">
+                    <img id="image-preview" class="img-fluid mb-2" alt="" <% if (article.image) { %>src="/uploads/<%= article.image %>"<% } else { %>hidden<% } %>>
+                    <input class="form-control" type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/webp" aria-label="Arquivo da imagem">
+                    <div class="form-text mb-2">JPG, PNG, GIF ou WEBP, até 3 MB.</div>
+                    <label class="form-label" for="imageAlt">Texto alternativo</label>
+                    <input class="form-control" type="text" id="imageAlt" name="imageAlt" maxlength="200" value="<%= article.imageAlt %>">
+                    <% if (article.image) { %>
+                        <label class="d-block mt-2"><input type="checkbox" name="removeImage" value="1"> Remover imagem</label>
+                    <% } %>
+                </div>
+            </section>
+        </div>
+    </div>
+</form>
+
+<script src="/tinymce/tinymce.min.js"></script>
+<script src="/js/editor.js"></script>
+<script src="/js/seo.js"></script>
+
+<%- include("../../partials/admin-footer") %>

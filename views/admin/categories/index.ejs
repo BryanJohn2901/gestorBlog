@@ -1,0 +1,53 @@
+<%- include("../../partials/admin-header", { pageTitle: "Categorias", active: "categories" }) %>
+
+<h1>Categorias</h1>
+
+<% if (error) { %><div class="wp-notice error"><%= error %></div><% } %>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <h2>Adicionar nova categoria</h2>
+        <form method="POST" action="/admin/categories/save">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label class="form-label" for="title">Nome</label>
+            <input class="form-control" type="text" id="title" name="title" maxlength="200" required>
+            <div class="form-text mb-3">O nome como aparece no seu site. O slug é criado automaticamente.</div>
+            <label class="form-label" for="description">Descrição (opcional)</label>
+            <textarea class="form-control mb-3" id="description" name="description" rows="4" maxlength="1000"></textarea>
+            <button class="btn-wp">Adicionar nova categoria</button>
+        </form>
+    </div>
+    <div class="col-lg-8">
+        <div class="table-responsive">
+            <table class="wp-table">
+                <thead>
+                    <tr><th>Nome</th><th>Descrição</th><th>Slug</th></tr>
+                </thead>
+                <tbody>
+                    <% if (!categories.length) { %>
+                        <tr><td colspan="3">Nenhuma categoria encontrada.</td></tr>
+                    <% } %>
+                    <% categories.forEach((category) => { %>
+                        <tr>
+                            <td>
+                                <a class="row-title" href="/admin/categories/edit/<%= category.id %>"><%= category.title %></a>
+                                <div class="row-actions">
+                                    <a href="/admin/categories/edit/<%= category.id %>">Editar</a>
+                                    <form method="POST" action="/admin/categories/delete/<%= category.id %>" data-confirm="Excluir esta categoria?">
+                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                        <button>Excluir</button>
+                                    </form>
+                                    <a href="/category/<%= category.slug %>">Ver</a>
+                                </div>
+                            </td>
+                            <td><%= category.description || "—" %></td>
+                            <td><%= category.slug %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include("../../partials/admin-footer") %>

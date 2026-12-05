@@ -1,0 +1,36 @@
+<section class="wp-box mt-3">
+    <h2 class="wp-box-header">SEO</h2>
+    <div class="wp-box-body">
+        <p class="mb-1"><strong>Prévia no Google</strong></p>
+        <div class="google-preview">
+            <div class="google-url">seusite › articles › <span id="preview-slug"></span></div>
+            <div class="google-title" id="preview-title"></div>
+            <div class="google-description" id="preview-description"></div>
+        </div>
+
+        <label class="form-label" for="focusKeyword">Frase-chave de foco</label>
+        <input class="form-control mb-3" type="text" id="focusKeyword" name="focusKeyword" maxlength="200" value="<%= article.focusKeyword %>">
+
+        <label class="form-label" for="seoTitle">Título SEO</label>
+        <input class="form-control" type="text" id="seoTitle" name="seoTitle" maxlength="200" value="<%= article.seoTitle %>" placeholder="Vazio: usa o título do artigo">
+        <div class="form-text mb-3"><span id="title-count">0</span> caracteres (ideal: até 60)</div>
+
+        <label class="form-label" for="slug">Slug</label>
+        <input class="form-control" type="text" id="slug" name="slug" maxlength="200" value="<%= article.slug %>" placeholder="Vazio: gerado a partir do título">
+        <div class="form-text mb-3">Mudar o slug de um artigo publicado quebra o link antigo.</div>
+
+        <label class="form-label" for="seoDescription">Meta descrição</label>
+        <textarea class="form-control" id="seoDescription" name="seoDescription" rows="3" maxlength="320"><%= article.seoDescription %></textarea>
+        <div class="form-text mb-3"><span id="description-count">0</span> caracteres (ideal: 120 a 156)</div>
+
+        <p class="mb-1"><strong>Análise</strong></p>
+        <ul class="seo-checks" id="seo-checks"></ul>
+
+        <details>
+            <summary>Avançado</summary>
+            <label class="form-label mt-2" for="canonical">URL canônica</label>
+            <input class="form-control mb-2" type="url" id="canonical" name="canonical" maxlength="500" value="<%= article.canonical %>">
+            <label><input type="checkbox" name="noindex" value="1" <%= article.noindex ? "checked" : "" %>> Não mostrar nos buscadores (noindex)</label>
+        </details>
+    </div>
+</section>

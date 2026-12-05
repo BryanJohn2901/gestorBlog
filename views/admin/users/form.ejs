@@ -1,0 +1,30 @@
+<%- include("../../partials/admin-header", { pageTitle: account.id ? "Editar usuário" : "Adicionar novo usuário", active: "users" }) %>
+
+<h1><%= account.id ? "Editar usuário" : "Adicionar novo usuário" %></h1>
+
+<% if (error) { %><div class="wp-notice error"><%= error %></div><% } %>
+
+<form class="col-lg-6" method="POST" action="<%= account.id ? `/admin/users/update/${account.id}` : "/admin/users/save" %>">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label class="form-label" for="name">Nome</label>
+    <input class="form-control mb-3" type="text" id="name" name="name" maxlength="100" value="<%= account.name %>" required>
+
+    <label class="form-label" for="email">E-mail</label>
+    <input class="form-control mb-3" type="email" id="email" name="email" maxlength="200" value="<%= account.email %>" autocomplete="off" required>
+
+    <label class="form-label" for="password"><%= account.id ? "Nova senha (deixe vazio para manter)" : "Senha" %></label>
+    <input class="form-control mb-3" type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" <%= account.id ? "" : "required" %>>
+
+    <label class="form-label" for="role">Função</label>
+    <select class="form-select" id="role" name="role" <%= account.id === user.id ? "disabled" : "" %>>
+        <option value="author" <%= account.role === "author" ? "selected" : "" %>>Autor</option>
+        <option value="admin" <%= account.role === "admin" ? "selected" : "" %>>Administrador</option>
+    </select>
+    <div class="form-text mb-3">Autor escreve e gerencia só os próprios artigos. Administrador gerencia tudo.</div>
+
+    <button class="btn-wp"><%= account.id ? "Atualizar usuário" : "Adicionar usuário" %></button>
+    <a class="wp-link ms-3" href="/admin/users">Cancelar</a>
+</form>
+
+<%- include("../../partials/admin-footer") %>

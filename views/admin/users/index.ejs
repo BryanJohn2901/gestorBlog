@@ -1,0 +1,35 @@
+<%- include("../../partials/admin-header", { pageTitle: "Usuários", active: "users" }) %>
+
+<h1>Usuários</h1>
+<a class="btn-wp-outline" href="/admin/users/new">Adicionar novo</a>
+
+<div class="table-responsive">
+    <table class="wp-table">
+        <thead>
+            <tr><th>Nome</th><th>E-mail</th><th>Função</th><th>Artigos</th></tr>
+        </thead>
+        <tbody>
+            <% users.forEach((account, index) => { %>
+                <tr>
+                    <td>
+                        <a class="row-title" href="/admin/users/edit/<%= account.id %>"><%= account.name || "(sem nome)" %></a>
+                        <div class="row-actions">
+                            <a href="/admin/users/edit/<%= account.id %>">Editar</a>
+                            <% if (account.id !== user.id) { %>
+                                <form method="POST" action="/admin/users/delete/<%= account.id %>" data-confirm="Excluir este usuário? Os artigos dele passam para você.">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <button>Excluir</button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </td>
+                    <td><%= account.email %></td>
+                    <td><%= account.role === "admin" ? "Administrador" : "Autor" %></td>
+                    <td><%= counts[index] %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include("../../partials/admin-footer") %>

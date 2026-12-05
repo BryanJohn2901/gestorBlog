@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar ‹ GuiaPress</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="wp-login">
+    <main class="wp-login-box">
+        <h1>GuiaPress</h1>
+        <% if (error) { %><div class="wp-notice error"><%= error %></div><% } %>
+        <form method="POST" action="/login">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label class="form-label" for="email">E-mail</label>
+            <input class="form-control mb-3" type="email" id="email" name="email" required autofocus>
+            <label class="form-label" for="password">Senha</label>
+            <input class="form-control mb-3" type="password" id="password" name="password" required>
+            <div class="text-end"><button class="btn-wp">Acessar</button></div>
+        </form>
+        <p class="mt-3"><a href="/">← Ir para GuiaPress</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<%- include("partials/header") %>
+
+<h1 class="mb-4"><%= heading %></h1>
+
+<% if (locals.description) { %>
+    <p class="text-muted"><%= locals.description %></p>
+<% } %>
+
+<% if (!articles.length) { %>
+    <p class="text-muted">Nenhum artigo publicado ainda.</p>
+<% } %>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 mb-4">
+    <% articles.forEach((article) => { %>
+        <div class="col">
+            <article class="card post-card h-100">
+                <% if (article.image) { %>
+                    <img class="card-img-top" src="/uploads/<%= article.image %>" alt="<%= article.imageAlt || article.title %>">
+                <% } else { %>
+                    <div class="card-img-top post-card-empty" aria-hidden="true">GuiaPress</div>
+                <% } %>
+                <div class="card-body d-flex flex-column">
+                    <p class="post-meta mb-1">
+                        <%= (article.publishedAt || article.createdAt).toLocaleDateString("pt-BR") %> · <%= article.category.title %>
+                    </p>
+                    <h2><a class="stretched-link" href="/articles/<%= article.slug %>"><%= article.title %></a></h2>
+                    <p class="post-excerpt"><%- excerpt(article.body, 100) %></p>
+                    <span class="post-more mt-auto" aria-hidden="true">Leia mais →</span>
+                </div>
+            </article>
+        </div>
+    <% }) %>
+</div>
+
+<%- include("partials/pagination") %>
+
+<%- include("partials/footer") %>
